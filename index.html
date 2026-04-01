@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - 3ª Conferência Mulher Nazarena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Dashboard web</span>
+        <h1>3ª Conferência Mulher Nazarena</h1>
+        <p class="subtitle">Dashboard dinâmico em HTML/CSS/JavaScript, pronto para publicar no Vercel via GitHub.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="resetFiltersBtn" class="btn secondary">Limpar filtros</button>
+        <button id="exportCsvBtn" class="btn primary">Exportar CSV filtrado</button>
+      </div>
+    </header>
+
+    <section class="panel filters-panel">
+      <div class="panel-title-row">
+        <h2>Filtros</h2>
+        <p>Use os filtros para refinar os KPIs, gráficos e a tabela.</p>
+      </div>
+      <div class="filters-grid">
+        <label class="field">
+          <span>Pesquisar</span>
+          <input id="searchInput" type="text" placeholder="Nome, distrito, igreja, observações..." />
+        </label>
+        <label class="field">
+          <span>Distrito</span>
+          <select id="distritoFilter"></select>
+        </label>
+        <label class="field">
+          <span>Igreja / Localização</span>
+          <select id="localizacaoFilter"></select>
+        </label>
+        <label class="field">
+          <span>Categoria</span>
+          <select id="categoriaFilter"></select>
+        </label>
+        <label class="field">
+          <span>Estado</span>
+          <select id="estadoFilter"></select>
+        </label>
+        <label class="field">
+          <span>Tamanho</span>
+          <select id="tamanhoFilter"></select>
+        </label>
+        <label class="field">
+          <span>Tipo Camiseta</span>
+          <select id="tipoFilter"></select>
+        </label>
+        <label class="field">
+          <span>Quem recebeu</span>
+          <select id="quemFilter"></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="charts-grid">
+      <div class="panel chart-panel">
+        <div class="panel-title-row">
+          <h2>Participantes por distrito</h2>
+        </div>
+        <canvas id="districtChart"></canvas>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-title-row">
+          <h2>Distribuição por estado</h2>
+        </div>
+        <canvas id="statusChart"></canvas>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-title-row">
+          <h2>Categorias</h2>
+        </div>
+        <canvas id="categoryChart"></canvas>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-title-row">
+          <h2>Tamanhos de camiseta</h2>
+        </div>
+        <canvas id="sizeChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-title-row stacked-mobile">
+        <div>
+          <h2>Registos detalhados</h2>
+          <p id="resultsInfo">0 resultados</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Distrito</th>
+              <th>Igreja / Localização</th>
+              <th>Estado</th>
+              <th>Tamanho</th>
+              <th>Tipo</th>
+              <th>Inscrição</th>
+              <th>Camiseta</th>
+              <th>Total</th>
+              <th>Quem recebeu</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
